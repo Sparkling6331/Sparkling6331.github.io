@@ -16,12 +16,41 @@ h1 { margin: 0 0 24px; font-size: 32px; line-height: 1.2; }
 .app img { flex: none; border-radius: 14px; }
 .app strong { display: block; font-size: 20px; }
 .app span span { color: var(--muted); }
+nav { margin-top: 28px; color: var(--muted); font-size: 15px; }
+nav a { display: inline-block; padding: 8px 0; color: inherit; }
+nav a[aria-current] { color: var(--text); font-weight: 700; text-decoration: none; }
 </style>
 </head>
 <body>
-<h1>Mes applications</h1>
-<!-- Une nouvelle app : copier un bloc « app » et changer l’adresse, l’icône et les textes. -->
-<a class="app" href="/scores/"><img src="/scores/icon-192.png" alt="" width="60" height="60"><span><strong>Scores Famille</strong><span>Compter les points des jeux de société</span></span></a>
-<a class="app" href="/manger/"><img src="/manger/icons/icon-192.png" alt="" width="60" height="60"><span><strong>Manger</strong><span>Suivre ses repas et son poids</span></span></a>
+<h1 data-text="title">Mes applications</h1>
+<!-- Une nouvelle app : copier un bloc « app », changer l’adresse, l’icône et les textes, puis ajouter sa phrase dans chaque langue de `texts`. -->
+<a class="app" href="/scores/"><img src="/scores/icon-192.png" alt="" width="60" height="60"><span><strong>Scores Famille</strong><span data-text="scores">Compter les points des jeux de société</span></span></a>
+<a class="app" href="/manger/"><img src="/manger/icons/icon-192.png" alt="" width="60" height="60"><span><strong>Manger</strong><span data-text="manger">Suivre ses repas et son poids</span></span></a>
+<nav aria-label="Langue"><a href="?lang=fr" lang="fr">Français</a> · <a href="?lang=en" lang="en">English</a> · <a href="?lang=es" lang="es">Español</a> · <a href="?lang=de" lang="de">Deutsch</a> · <a href="?lang=it" lang="it">Italiano</a> · <a href="?lang=pt" lang="pt-BR">Português</a></nav>
+<script>
+// Le français est écrit dans la page. Langue : celle demandée, sinon celle de l’appareil, sinon l’anglais.
+const texts = {
+  fr: {},
+  en: { title: 'My apps', scores: 'Keep score for board games', manger: 'Track your meals and weight', about: 'Web apps by Sparkling6331.', nav: 'Language' },
+  es: { title: 'Mis aplicaciones', scores: 'Contar los puntos de los juegos de mesa', manger: 'Seguir las comidas y el peso', about: 'Las aplicaciones web de Sparkling6331.', nav: 'Idioma' },
+  de: { title: 'Meine Apps', scores: 'Punkte bei Gesellschaftsspielen zählen', manger: 'Mahlzeiten und Gewicht im Blick behalten', about: 'Die Web-Apps von Sparkling6331.', nav: 'Sprache' },
+  it: { title: 'Le mie app', scores: 'Contare i punti dei giochi da tavolo', manger: 'Seguire i pasti e il peso', about: 'Le app web di Sparkling6331.', nav: 'Lingua' },
+  pt: { title: 'Meus apps', scores: 'Contar os pontos dos jogos de tabuleiro', manger: 'Acompanhar as refeições e o peso', about: 'Os apps web de Sparkling6331.', nav: 'Idioma' },
+};
+const known = code => Object.hasOwn(texts, code ?? '');
+const asked = new URLSearchParams(location.search).get('lang');
+const lang = known(asked) ? asked : navigator.languages.map(tag => tag.slice(0, 2).toLowerCase()).find(known) || 'en';
+const words = texts[lang];
+document.documentElement.lang = lang === 'pt' ? 'pt-BR' : lang;
+for (const node of document.querySelectorAll('[data-text]')) node.textContent = words[node.dataset.text] ?? node.textContent;
+if (words.title) {
+  document.title = words.title + ' · Sparkling6331';
+  document.querySelector('meta[name=description]').content = words.about;
+  document.querySelector('nav').setAttribute('aria-label', words.nav);
+}
+document.querySelector(`nav a[href="?lang=${lang}"]`).setAttribute('aria-current', 'page');
+// Une langue choisie ici suit la personne dans l’app. Sinon, chaque app garde la sienne.
+if (known(asked)) for (const link of document.querySelectorAll('.app')) link.search = 'lang=' + lang;
+</script>
 </body>
 </html>
