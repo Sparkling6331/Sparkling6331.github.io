@@ -3,19 +3,25 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="theme-color" content="#103d39">
-<meta name="description" content="Scores Famille, une application web gratuite pour compter les points des jeux de société.">
-<title>Scores Famille</title>
-<link rel="icon" href="/scores/icon-192.png">
-<link rel="stylesheet" href="/scores/pages.css">
+<meta name="description" content="Les applications web de Sparkling6331.">
+<title>Mes applications · Sparkling6331</title>
+<link rel="icon" href="data:,">
+<style>
+:root { --bg: #f8f9f4; --card: #fff; --text: #163936; --muted: #586f69; --line: #e1e8e1; }
+@media (prefers-color-scheme: dark) { :root { --bg: #0d1f1d; --card: #163330; --text: #edf4ef; --muted: #a9bfb8; --line: #2a4a46; } }
+* { box-sizing: border-box; }
+body { max-width: 620px; margin: 0 auto; padding: 48px 20px; background: var(--bg); color: var(--text); font: 17px/1.5 -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; }
+h1 { margin: 0 0 24px; font-size: 32px; line-height: 1.2; }
+.app { display: flex; align-items: center; gap: 16px; margin: 14px 0; padding: 16px; border: 1px solid var(--line); border-radius: 20px; background: var(--card); color: inherit; text-decoration: none; }
+.app img { flex: none; border-radius: 14px; }
+.app strong { display: block; font-size: 20px; }
+.app span span { color: var(--muted); }
+</style>
 </head>
 <body>
-<header><a href="/scores/presentation.html"><img src="/scores/icon-192.png" alt="" width="44" height="44">Scores Famille</a></header>
-<main>
-<h1>Scores Famille</h1>
-<p>Une application web gratuite pour compter les points des jeux de société et garder ses parties dans son Google Drive.</p>
-<p><a class="button" href="/scores/">Ouvrir Scores Famille</a></p>
-</main>
-<footer><a href="/scores/presentation.html">Présentation</a> · <a href="/scores/confidentialite.html">Confidentialité</a> · <a href="/scores/conditions.html">Conditions</a></footer>
+<h1>Mes applications</h1>
+<!-- Une nouvelle app : copier un bloc « app » et changer l’adresse, l’icône et les textes. -->
+<a class="app" href="/scores/"><img src="/scores/icon-192.png" alt="" width="60" height="60"><span><strong>Scores Famille</strong><span>Compter les points des jeux de société</span></span></a>
+<a class="app" href="/manger/"><img src="/manger/icons/icon-192.png" alt="" width="60" height="60"><span><strong>Manger</strong><span>Suivre ses repas et son poids</span></span></a>
 </body>
 </html>
